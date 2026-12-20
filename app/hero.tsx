@@ -1,0 +1,104 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { links } from "./company";
+import { Arrow, Stripes, WhatsApp } from "./icons";
+
+const slides = [
+  {
+    image: "soudage",
+    title: ["Maintenance", "industrielle"],
+    description: "Automatisme, mécanique, hydraulique et fabrication sur mesure pour vos équipements industriels.",
+  },
+  {
+    image: "automatisme",
+    title: ["Automatisme", "industriel"],
+    description: "Nous installons vos machines et programmons les automates qui pilotent vos lignes de production.",
+  },
+  {
+    image: "usinage",
+    title: ["Fabrication", "mécanique"],
+    description: "Nous fabriquons des pièces mécaniques sur mesure pour adapter ou remettre en service vos machines.",
+  },
+];
+
+export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const slide = slides[index];
+
+  function move(direction: number) {
+    setIndex((current) => (current + direction + slides.length) % slides.length);
+  }
+
+  return (
+    <section
+      id="accueil"
+      aria-label="Activités de PMI"
+      aria-roledescription="carrousel"
+      className="relative isolate overflow-hidden bg-ink text-white [touch-action:pan-y_pinch-zoom]"
+      onTouchStart={({ touches }) => {
+        touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+      }}
+      onTouchCancel={() => { touch.current = null; }}
+      onTouchEnd={({ changedTouches }) => {
+        if (!touch.current) return;
+        const dx = changedTouches[0].clientX - touch.current.x;
+        const dy = changedTouches[0].clientY - touch.current.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) move(dx < 0 ? 1 : -1);
+        touch.current = null;
+      }}
+    >
+      {slides.map(({ image }, i) => (
+        <div key={image} className="hero-photo absolute inset-0 -z-20" data-active={index === i}>
+          <Image
+            src={"/images/" + image + ".webp"}
+            alt=""
+            fill
+            preload={i === 0}
+            unoptimized
+            className="object-cover"
+          />
+        </div>
+      ))}
+      <div className="hero-shade absolute inset-0 -z-10" />
+      <div className="wrap hero-content flex flex-col">
+        <div className="my-auto">
+          <p className="eyebrow hero-enter"><Stripes />Berrechid, Maroc</p>
+          <div aria-live="polite" aria-atomic="true">
+            <div key={slide.image} className="hero-enter">
+              <h1 className="hero-title">
+                {slide.title[0]}<br />{slide.title[1]}<span className="text-accent">.</span>
+              </h1>
+              <p className="hero-description text-white/90">{slide.description}</p>
+            </div>
+          </div>
+          <div className="hero-enter mt-8 flex items-center gap-3 sm:gap-4">
+            <a className="btn btn-red" href="#services">Nos services <Arrow className="size-5 rotate-90" /></a>
+            <a className="btn btn-outline" href={links.whatsapp} target="_blank" rel="noreferrer">
+              <WhatsApp /> WhatsApp
+            </a>
+          </div>
+        </div>
+        <div className="hero-controls flex items-center justify-between">
+          <div className="flex items-center gap-4 text-sm font-semibold tabular-nums" aria-hidden="true">
+            0{index + 1}
+            <span className="h-[2px] w-[clamp(76px,28vw,112px)] bg-white/35 sm:w-36">
+              <span className="block h-full bg-accent transition-[width] duration-500" style={{ width: ((index + 1) / slides.length) * 100 + "%" }} />
+            </span>
+            <span className="text-white/70">0{slides.length}</span>
+          </div>
+          <div className="flex gap-2.5">
+            <button type="button" className="circle-button" aria-label="Activité précédente" onClick={() => move(-1)}>
+              <Arrow className="size-[21px] rotate-180" />
+            </button>
+            <button type="button" className="circle-button" aria-label="Activité suivante" onClick={() => move(1)}>
+              <Arrow className="size-[21px]" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
