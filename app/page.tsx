@@ -3,34 +3,49 @@ import { company, links, phoneLink, registration } from "./company";
 import Header from "./header";
 import Hero from "./hero";
 import { Arrow, Stripes, WhatsApp } from "./icons";
+import ScrollReveal from "./scroll-reveal";
 
 const services = [
   {
-    title: "Automatisme industriel",
-    description: "Installation et mise en service de machines, programmation d’automates et automatisation de lignes de production.",
+    title: "Maintenance et automatisme",
+    description: "Installation, entretien préventif et dépannage des machines. Programmation et optimisation des automatismes.",
     image: "automatisme",
     alt: "Automates programmables dans une armoire de commande",
     position: "object-[94%_center]",
   },
   {
-    title: "Mécanique industrielle",
-    description: "Maintenance de vos machines et fabrication de pièces mécaniques sur mesure pour vos équipements.",
+    title: "Fabrication mécanique",
+    description: "Usinage et adaptation de pièces, chaudronnerie et construction métallique sur mesure.",
     image: "usinage",
     alt: "Usinage d’une pièce cylindrique en acier sur un tour",
     position: "object-[90%_center]",
   },
   {
     title: "Hydraulique",
-    description: "Installation, entretien et dépannage de circuits hydrauliques, de vérins et de flexibles.",
+    description: "Montage, contrôle et remise en état des circuits et composants hydrauliques.",
     image: "hydraulique",
     alt: "Manomètre et flexibles montés sur un bloc hydraulique",
     position: "object-center",
   },
   {
     title: "Carrosserie et hayons",
-    description: "Fabrication de carrosseries de camions et de hayons élévateurs hydrauliques pour le chargement de marchandises.",
+    description: "Fabrication de carrosseries industrielles et de hayons élévateurs hydrauliques pour camions.",
     image: "carrosserie",
     alt: "Camion équipé d’un hayon élévateur hydraulique",
+    position: "object-center",
+  },
+  {
+    title: "Installation des fluides et tuyauterie",
+    description: "Pose de réseaux de tuyauterie industrielle conformes aux exigences de sécurité et de performance.",
+    image: "tuyauterie",
+    alt: "Réseau de tuyauterie en acier inoxydable avec vanne à volant",
+    position: "object-center",
+  },
+  {
+    title: "Fournitures industrielles",
+    description: "Pièces détachées, consommables techniques et équipements pour limiter les arrêts de production.",
+    image: "pieces-detachees",
+    alt: "Roulements, pignons et raccords sur des rayonnages industriels",
     position: "object-center",
   },
 ];
@@ -40,19 +55,19 @@ function Services() {
     <section id="services" aria-labelledby="services-title" className="wrap section-space">
       <p className="eyebrow text-accent"><Stripes />Nos services</p>
       <h2 id="services-title" className="section-title">Nos domaines d’expertise</h2>
-      <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-x-[1.5vw] 2xl:gap-x-6">
+      <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-x-[1.5vw] 2xl:gap-x-6">
         {services.map((service) => (
-          <article key={service.image} className="group">
-            <div className="relative aspect-[1.52] overflow-hidden rounded-lg bg-slate-100">
+          <article key={service.image} className="feature-card sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
+            <div className="card-photo relative aspect-[1.52] bg-slate-100">
               <Image
                 src={"/images/" + service.image + ".webp"}
                 alt={service.alt}
                 fill
                 unoptimized
-                className={"object-cover transition-transform duration-700 ease-out group-hover:scale-105 " + service.position}
+                className={"object-cover " + service.position}
               />
             </div>
-            <h3 className="mt-5 text-[21px] leading-tight font-bold tracking-[-0.035em] lg:text-[clamp(18px,1.48vw,23px)]">{service.title}</h3>
+            <h3 className="mt-5 text-[21px] leading-tight font-bold tracking-[-0.035em] text-balance lg:text-[clamp(18px,1.48vw,23px)]">{service.title}</h3>
             <p className="mt-2.5 text-[15px] leading-relaxed text-secondary">{service.description}</p>
           </article>
         ))}
@@ -65,28 +80,68 @@ function Supplies() {
   return (
     <section id="fournitures" aria-labelledby="parts-title" className="bg-mist">
       <div className="wrap section-space grid items-center gap-9 md:grid-cols-2 lg:gap-[7%]">
-        <Image
-          src="/images/fournitures.webp"
-          alt="Moteur, roulement, pignon, raccord, contacteur et vérin pneumatique"
-          width={1280}
-          height={853}
-          unoptimized
-          className="w-full rounded-lg max-md:order-last"
-        />
+        <div className="feature-card max-md:order-last">
+          <div className="card-photo">
+            <Image
+              src="/images/fournitures.webp"
+              alt="Moteur, roulement, pignon, raccord, contacteur et vérin pneumatique"
+              width={1280}
+              height={853}
+              unoptimized
+              className="w-full"
+            />
+          </div>
+        </div>
         <div>
           <p className="eyebrow text-accent"><Stripes />Pièces et composants</p>
           <h2 id="parts-title" className="section-title">Fournitures industrielles</h2>
           <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 font-semibold tracking-tight lg:text-lg">
             {["Électricité", "Mécanique", "Pneumatique", "Hydraulique"].map((family) => (
-              <li key={family} className="flex items-center gap-2.5 before:h-[2px] before:w-3 before:bg-accent">{family}</li>
+              <li key={family} className="supply-family flex items-center gap-2.5 before:h-[2px] before:w-3 before:bg-accent">
+                <span>{family}</span>
+              </li>
             ))}
           </ul>
           <p className="mt-6 max-w-[48ch] leading-relaxed text-secondary">
-            Envoyez-nous la référence ou une photo de votre pièce sur WhatsApp pour connaître son prix et sa disponibilité.
+            Pour limiter vos arrêts de production, PMI vous approvisionne en pièces détachées, consommables techniques et équipements.
           </p>
           <a href={links.parts} target="_blank" rel="noreferrer" className="btn btn-dark mt-7"><WhatsApp />Rechercher une pièce</a>
         </div>
       </div>
+    </section>
+  );
+}
+
+const references = [
+  { id: "ocp", name: "OCP", width: 72 },
+  { id: "novatis", name: "Novatis", width: 100 },
+  { id: "maghreb-oxygene", name: "Maghreb Oxygène", width: 96 },
+  { id: "mondelez", name: "Mondelēz International", width: 154, wide: true },
+  { id: "bolton-food", name: "Bolton Food", width: 158, wide: true },
+  { id: "skf", name: "SKF", width: 72 },
+  { id: "isabel", name: "Isabel", width: 110 },
+  { id: "flosit", name: "Flosit – SOL Group", width: 132 },
+  { id: "sadagroup", name: "Sadagroup Holding", width: 178, wide: true },
+  { id: "cosarno", name: "Société Nouvelle Cosarno", width: 146, wide: true },
+  { id: "prefa-maroc", name: "Préfa Maroc", width: 141 },
+  { id: "marostone", name: "Marostone", width: 78 },
+  { id: "casa-fibre", name: "Casa Fibre – Famacolor Company", width: 134 },
+];
+
+function References() {
+  return (
+    <section id="references" aria-labelledby="references-title" className="wrap section-space">
+      <p className="eyebrow text-accent"><Stripes />Nos références</p>
+      <h2 id="references-title" className="section-title">Ils nous ont fait confiance</h2>
+      <ul className="mt-10 flex flex-wrap justify-center gap-y-8 sm:mt-12 sm:gap-y-10 lg:gap-y-12">
+        {references.map(({ id, name, width, wide }) => (
+          <li key={id} className={`reference flex items-center justify-center ${wide ? "w-1/2" : "w-1/3"}`}>
+            <span className="relative block h-full max-w-[82%]" style={{ width }}>
+              <Image src={`/images/references/${id}.webp`} alt={name} fill unoptimized className="object-contain" />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -155,6 +210,8 @@ export default function Home() {
         <Hero />
         <Services />
         <Supplies />
+        <References />
+        <ScrollReveal />
       </main>
       <Footer />
     </>

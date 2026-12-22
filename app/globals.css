@@ -79,6 +79,57 @@
     text-wrap: balance;
   }
   .section-space { padding-block: clamp(60px, 5vw, 84px); }
+  .card-photo { @apply overflow-hidden rounded-lg; }
+  .reference { min-width: 0; height: clamp(64px, 18vw, 82px); }
+  @media (width >= 40rem) {
+    .reference { flex-basis: 25%; }
+    .reference:nth-child(-n+5) { flex-basis: 20%; }
+  }
+  @media (width >= 64rem) {
+    .reference { flex-basis: calc(100% / 6); height: clamp(82px, 7vw, 98px); }
+    .reference:nth-child(-n+7) { flex-basis: calc(100% / 7); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .feature-card > * {
+      transition: transform .36s cubic-bezier(.22, 1, .36, 1), box-shadow .36s ease;
+    }
+    .card-photo img { transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
+    .feature-card:hover > * { transform: translateY(-5px); }
+    .feature-card:hover .card-photo {
+      box-shadow: 0 12px 24px -10px rgb(16 25 37 / 30%);
+    }
+    .feature-card:hover img { transform: scale(1.05); }
+
+    .supply-family::before, .supply-family > span {
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+    }
+    .supply-family::before { transform-origin: left; }
+    .supply-family:hover::before { transform: scaleX(1.5); }
+    .supply-family:hover > span { transform: translateX(6px); }
+
+    .reference { position: relative; }
+    .reference > span { transition: transform .28s ease-out; }
+    .reference:hover > span {
+      transform: translateY(-6px) scale(1.1);
+      transition: transform .42s cubic-bezier(.22, 1.35, .36, 1);
+    }
+    .reference::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      width: min(64%, 116px);
+      height: 14px;
+      background: radial-gradient(ellipse, rgb(16 25 37 / 15%), transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transform: scaleX(.6);
+      transition: opacity .25s ease-out, transform .35s ease-out;
+    }
+    .reference:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
   .contact-link { @apply underline-offset-4 transition-colors hover:text-white hover:underline; }
 }
 
@@ -177,6 +228,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter { animation: arrive .6s ease-out both; }
   .hero-photo[data-active="true"] img { animation: settle 2.8s ease-out both; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] { opacity: 0; }
+  [data-reveal="visible"] {
+    animation: arrive .5s cubic-bezier(.22, .8, .28, 1) var(--reveal-delay) backwards;
+  }
 }
 
 @keyframes arrive {

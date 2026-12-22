@@ -9,6 +9,7 @@ const navigation = [
   { id: "accueil", name: "Accueil" },
   { id: "services", name: "Nos services" },
   { id: "fournitures", name: "Fournitures" },
+  { id: "references", name: "Références" },
   { id: "contact", name: "Contact" },
 ];
 

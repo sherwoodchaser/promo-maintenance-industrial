@@ -9,17 +9,17 @@ const slides = [
   {
     image: "soudage",
     title: ["Maintenance", "industrielle"],
-    description: "Automatisme, mécanique, hydraulique et fabrication sur mesure pour vos équipements industriels.",
+    description: "Depuis 2018, PMI installe et modernise vos machines et fournit pièces et consommables pour limiter les arrêts de production.",
   },
   {
     image: "automatisme",
     title: ["Automatisme", "industriel"],
-    description: "Nous installons vos machines et programmons les automates qui pilotent vos lignes de production.",
+    description: "Nos équipes préviennent et diagnostiquent les pannes, optimisent vos automatismes et réparent vos circuits hydrauliques.",
   },
   {
     image: "usinage",
     title: ["Fabrication", "mécanique"],
-    description: "Nous fabriquons des pièces mécaniques sur mesure pour adapter ou remettre en service vos machines.",
+    description: "Nous usinons et adaptons vos pièces et réalisons vos travaux de chaudronnerie, de carrosserie et de tuyauterie industrielle.",
   },
 ];
 
