@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { links } from "./company";
+import { company, links } from "./company";
 import { Arrow, Stripes, WhatsApp } from "./icons";
 
 const slides = [
@@ -35,7 +35,7 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      aria-label="Activités de PMI"
+      aria-label={`Activités de ${company.name}`}
       aria-roledescription="carrousel"
       className="relative isolate overflow-hidden bg-ink text-white [touch-action:pan-y_pinch-zoom]"
       onTouchStart={({ touches }) => {
@@ -65,7 +65,23 @@ export default function Hero() {
       <div className="hero-shade absolute inset-0 -z-10" />
       <div className="wrap hero-content flex flex-col">
         <div className="my-auto">
-          <p className="eyebrow hero-enter"><Stripes />Berrechid, Maroc</p>
+          <p className="hero-enter flex items-center gap-2.5 sm:gap-3.5 max-lg:drop-shadow-[0_1px_3px_#030a12d9]">
+            <Image
+              src="/images/pmi.png"
+              alt=""
+              width={96}
+              height={123}
+              loading="eager"
+              unoptimized
+              className="hero-logo shrink-0"
+            />
+            <span className="flex flex-col items-start gap-1">
+              <span className="hero-brand">{company.name}</span>
+              <span className="flex items-center gap-2 text-[10px] font-semibold tracking-[.14em] text-white/85 uppercase sm:text-[11px] [&>svg]:h-2.5 [&>svg]:w-5">
+                <Stripes />Berrechid, Maroc
+              </span>
+            </span>
+          </p>
           <div aria-live="polite" aria-atomic="true">
             <div key={slide.image} className="hero-enter">
               <h1 className="hero-title">

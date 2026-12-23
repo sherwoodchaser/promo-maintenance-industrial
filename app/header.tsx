@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { company, links, phoneLink } from "./company";
+import { brandLines, company, links, phoneLink } from "./company";
 import { Arrow, Phone } from "./icons";
 
 const navigation = [
@@ -77,8 +77,8 @@ export default function Header() {
         <a href="#accueil" onClick={() => setOpened(false)} className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={company.name + " — Accueil"}>
           <Image src="/images/pmi.png" alt="PMI" width={96} height={123} unoptimized className="w-8 [clip-path:inset(0_0_0_1px)] sm:w-10 lg:w-[44px]" />
           <span className="brand font-[780]">
-            Promo Maintenance<br />
-            <span className="text-accent">Industriel</span>
+            {brandLines[0]}{" "}
+            <span className="block text-accent">{brandLines[1]}</span>
           </span>
         </a>
         <nav aria-label="Navigation principale" className="hidden items-center gap-[clamp(22px,2.45vw,42px)] lg:flex">

@@ -1,5 +1,7 @@
+export const brandLines = ["Promo Maintenance", "Industrielle"] as const;
+
 export const company = {
-  name: "Promo Maintenance Industriel",
+  name: brandLines.join(" "),
   address: "06 Rue Abbas Mahmoud Al Akkad, Hay Alwahda, Berrechid",
   email: "maintenancepromo@gmail.com",
   mobile: "06 36 97 95 67",

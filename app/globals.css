@@ -147,11 +147,45 @@
 }
 .hero-content {
   min-height: clamp(570px, 43.3vw, 706px);
-  padding-top: clamp(68px, 5.7vw, 100px);
+  padding-top: clamp(44px, 4vw, 72px);
   padding-bottom: 32px;
 }
+.hero-logo {
+  width: clamp(36px, 10.5vw, 44px);
+  /* Follow the PMI emblem's outline so the white corners of the PNG stay off the photos. */
+  clip-path: polygon(
+    2% 27%, 6% 20%, 11% 15%, 13% 11%, 17% 6%, 24% 6%, 28% 3%, 42% 2%,
+    42% 7%, 53% 12%, 57% 9%, 67% 12%, 72% 12%, 74% 17%, 79% 25%, 78% 28%,
+    81% 32%, 82% 35%, 86% 37%, 88% 41%, 98% 42%, 94% 48%, 90% 51%, 82% 56%,
+    79% 59%, 78% 64%, 80% 68%, 79% 74%, 73% 76%, 72% 84%, 68% 86%, 68% 89%,
+    61% 97%, 51% 98%, 48% 88%, 47% 80%, 44% 72%, 46% 65%, 45% 59%, 41% 54%,
+    42% 46%, 38% 46%, 32% 43%, 27% 45%, 23% 46%, 15% 46%, 8% 43%, 3% 38%,
+    4% 33%
+  );
+}
+.hero-brand {
+  font-size: clamp(16px, 4.8vw, 21px);
+  font-weight: 780;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  transform: skewX(-8deg);
+  color: #ff5258;
+}
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .hero-brand {
+      background: linear-gradient(105deg, #ff4049, #ff6864 50%, #ff4049);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+@media (width >= 40rem) {
+  .hero-logo { width: clamp(46px, 4vw, 56px); }
+  .hero-brand { font-size: clamp(21px, 1.8vw, 28px); }
+}
 .hero-title {
-  margin-top: 23px;
+  margin-top: 15px;
   margin-left: -.045em;
   font-size: clamp(68px, 6.25vw, 102px);
   font-weight: 720;
@@ -214,7 +248,7 @@
   .hero-photo img { object-position: 66% center; }
   .hero-shade {
     background:
-      linear-gradient(0deg, #06121fba, rgb(6 17 32 / 12%) 14%, rgb(6 17 32 / 73%) 36%, rgb(6 17 32 / 45%) 69%, rgb(6 17 32 / 9%) 93%),
+      linear-gradient(0deg, #06121fba, rgb(6 17 32 / 12%) 14%, rgb(6 17 32 / 73%) 36%, rgb(6 17 32 / 45%) 61%, rgb(6 17 32 / 69%) 73%, rgb(6 17 32 / 9%) 93%),
       linear-gradient(90deg, #040d1ca6, #040d1c22 90%);
   }
 }
