@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { company, links } from "./company";
+import { brandLines, links } from "./company";
 import { Arrow, Stripes, WhatsApp } from "./icons";
 
 const slides = [
   {
     image: "soudage",
-    title: ["Maintenance", "industrielle"],
+    title: brandLines,
     description: "Depuis 2018, PMI installe et modernise vos machines et fournit pièces et consommables pour limiter les arrêts de production.",
   },
   {
@@ -27,6 +27,7 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const slide = slides[index];
+  const isIntro = index === 0;
 
   function move(direction: number) {
     setIndex((current) => (current + direction + slides.length) % slides.length);
@@ -35,7 +36,7 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      aria-label={`Activités de ${company.name}`}
+      aria-label="Activités de PMI"
       aria-roledescription="carrousel"
       className="relative isolate overflow-hidden bg-ink text-white [touch-action:pan-y_pinch-zoom]"
       onTouchStart={({ touches }) => {
@@ -63,9 +64,9 @@ export default function Hero() {
         </div>
       ))}
       <div className="hero-shade absolute inset-0 -z-10" />
-      <div className="wrap hero-content flex flex-col">
-        <div className="my-auto">
-          <p className="hero-enter flex items-center gap-2.5 sm:gap-3.5 max-lg:drop-shadow-[0_1px_3px_#030a12d9]">
+      <div className="wrap hero-content relative flex flex-col">
+        {isIntro && (
+          <div className="hero-emblem hero-enter pointer-events-none absolute right-0">
             <Image
               src="/images/pmi.png"
               alt=""
@@ -73,19 +74,17 @@ export default function Hero() {
               height={123}
               loading="eager"
               unoptimized
-              className="hero-logo shrink-0"
+              className="hero-logo w-full"
             />
-            <span className="flex flex-col items-start gap-1">
-              <span className="hero-brand">{company.name}</span>
-              <span className="flex items-center gap-2 text-[10px] font-semibold tracking-[.14em] text-white/85 uppercase sm:text-[11px] [&>svg]:h-2.5 [&>svg]:w-5">
-                <Stripes />Berrechid, Maroc
-              </span>
-            </span>
-          </p>
+          </div>
+        )}
+        <div className="my-auto">
+          <p className="eyebrow hero-enter"><Stripes />Berrechid, Maroc</p>
           <div aria-live="polite" aria-atomic="true">
             <div key={slide.image} className="hero-enter">
-              <h1 className="hero-title">
-                {slide.title[0]}<br />{slide.title[1]}<span className="text-accent">.</span>
+              <h1 className={isIntro ? "hero-title hero-company-title" : "hero-title"}>
+                {slide.title[0]}{" "}<br />
+                <span className={isIntro ? "hero-brand" : undefined}>{slide.title[1]}</span><span className="text-accent">.</span>
               </h1>
               <p className="hero-description text-white/90">{slide.description}</p>
             </div>

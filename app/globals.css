@@ -147,11 +147,15 @@
 }
 .hero-content {
   min-height: clamp(570px, 43.3vw, 706px);
-  padding-top: clamp(44px, 4vw, 72px);
+  padding-top: clamp(68px, 5.7vw, 100px);
   padding-bottom: 32px;
 }
+.hero-emblem {
+  top: clamp(36px, 4vw, 68px);
+  width: clamp(102px, 10.5vw, 136px);
+  filter: drop-shadow(0 0 1px white) drop-shadow(0 4px 14px rgb(3 10 18 / 80%));
+}
 .hero-logo {
-  width: clamp(36px, 10.5vw, 44px);
   /* Follow the PMI emblem's outline so the white corners of the PNG stay off the photos. */
   clip-path: polygon(
     2% 27%, 6% 20%, 11% 15%, 13% 11%, 17% 6%, 24% 6%, 28% 3%, 42% 2%,
@@ -164,33 +168,28 @@
   );
 }
 .hero-brand {
-  font-size: clamp(16px, 4.8vw, 21px);
-  font-weight: 780;
-  line-height: 1.25;
-  letter-spacing: -.035em;
-  transform: skewX(-8deg);
-  color: #ff5258;
+  color: #ff464d;
 }
 @supports (background-clip: text) {
   @media (forced-colors: none) {
     .hero-brand {
-      background: linear-gradient(105deg, #ff4049, #ff6864 50%, #ff4049);
+      background: linear-gradient(105deg, #ff5e5e, #ff383f 65%, var(--color-accent));
       background-clip: text;
       color: transparent;
     }
   }
 }
-@media (width >= 40rem) {
-  .hero-logo { width: clamp(46px, 4vw, 56px); }
-  .hero-brand { font-size: clamp(21px, 1.8vw, 28px); }
-}
 .hero-title {
-  margin-top: 15px;
+  margin-top: 23px;
   margin-left: -.045em;
   font-size: clamp(68px, 6.25vw, 102px);
   font-weight: 720;
   line-height: .99;
   letter-spacing: -.052em;
+}
+.hero-company-title {
+  font-size: clamp(47px, 5.73vw, 92px);
+  line-height: 1.08;
 }
 .hero-description {
   max-width: 28em;
@@ -211,6 +210,7 @@
 @media (width < 64rem) {
   .hero-photo img { object-position: 61% 60%; }
   .hero-title { font-size: clamp(54px, 7.4vw, 68px); }
+  .hero-company-title { font-size: 6vw; }
   .hero-shade {
     background:
       linear-gradient(90deg, #040f1ef7, #040f1eb8 40%, #040f1e09 87%),
@@ -224,6 +224,7 @@
     min-height: 570px;
     padding-block: 96px 25px;
   }
+  .hero-emblem { top: 22px; width: clamp(80px, 23vw, 96px); }
   .hero-photo { bottom: 12%; }
   .hero-photo img { object-position: 74% 50%; }
   .hero-shade {
@@ -232,6 +233,7 @@
       linear-gradient(90deg, #040d1c9c, #040d1c0a 90%);
   }
   .hero-title { font-size: clamp(42px, 12.6vw, 70px); }
+  .hero-company-title { font-size: min(9.6vw, 54px); line-height: 1.05; }
   .hero-description { max-width: 28em; font-size: 16px; margin-top: 20px; }
   .hero-controls { margin-top: 45px; }
   .eyebrow { font-size: 12px; gap: 10px; }
@@ -248,7 +250,7 @@
   .hero-photo img { object-position: 66% center; }
   .hero-shade {
     background:
-      linear-gradient(0deg, #06121fba, rgb(6 17 32 / 12%) 14%, rgb(6 17 32 / 73%) 36%, rgb(6 17 32 / 45%) 61%, rgb(6 17 32 / 69%) 73%, rgb(6 17 32 / 9%) 93%),
+      linear-gradient(0deg, #06121fba, rgb(6 17 32 / 12%) 14%, rgb(6 17 32 / 73%) 36%, rgb(6 17 32 / 45%) 69%, rgb(6 17 32 / 9%) 93%),
       linear-gradient(90deg, #040d1ca6, #040d1c22 90%);
   }
 }
